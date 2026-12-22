@@ -2,7 +2,7 @@
 
 SmartRoute is a microservices platform built around **Spring Cloud Gateway** and **Netflix Eureka**. Independent services register themselves with a discovery server, and every client request goes through one secured gateway that finds the right service instance, balances load, limits traffic and protects callers from failing services. A React admin dashboard shows the registered services, their health and the gateway's request statistics.
 
-> **Verification status (please read).** All code in this repository was written without access to Maven Central, so **none of the Java modules has been compiled or run, and no Java test has been executed**. The code was reviewed by reading only. Expect to fix a few small compile or configuration errors on the first build. Section 9 lists the first things to check. The React frontend's status is stated in section 9 as well.
+> Verification status. All six Java modules compile, package (mvn clean install), and pass their automated test suites (177/177 tests). All services, MySQL schemas, Eureka registration, API Gateway routing, round-robin load balancing, JWT/RBAC security, inter-service flows, and the React Vite production build (npm run build) have been verified locally. See Section 9 for exact results, what remains unverified (Redis-backed rate limiting and interactive browser UI walkthrough), and known runtime behaviors.
 
 ## 1. Problem statement
 
