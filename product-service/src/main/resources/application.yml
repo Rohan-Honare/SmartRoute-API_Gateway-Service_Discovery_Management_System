@@ -1,0 +1,58 @@
+spring:
+  config:
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:../.env[.properties]
+  application:
+    name: product-service
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/product_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${PRODUCT_DB_USERNAME:product_svc}
+    password: ${PRODUCT_DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  cloud:
+    loadbalancer:
+      cache:
+        ttl: 5s
+
+server:
+  port: 8082
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    issuer: smartroute
+  internal:
+    api-key: ${INTERNAL_API_KEY}
+  seed:
+    enabled: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+    registry-fetch-interval-seconds: 5
+    healthcheck:
+      enabled: true
+  instance:
+    prefer-ip-address: ${EUREKA_PREFER_IP:false}
+    instance-id: ${spring.application.name}:${server.port}
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 15
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-components: always
+      show-details: never

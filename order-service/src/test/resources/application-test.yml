@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:order_test;MODE=MySQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  cloud:
+    discovery:
+      enabled: false
+
+eureka:
+  client:
+    enabled: false
+
+app:
+  jwt:
+    secret: test-secret-that-is-definitely-longer-than-forty-bytes
+    issuer: smartroute
+  internal:
+    api-key: test-internal-key

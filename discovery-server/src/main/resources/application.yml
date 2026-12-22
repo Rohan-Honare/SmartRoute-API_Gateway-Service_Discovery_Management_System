@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: discovery-server
+  config:
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:../.env[.properties]
+
+server:
+  port: 8761
+
+eureka:
+  instance:
+    hostname: ${EUREKA_HOSTNAME:localhost}
+  client:
+    # The registry does not register with itself and has no peer to fetch from (single node setup).
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
+  server:
+    # Self-preservation keeps dead instances in the registry when many heartbeats are missed.
+    # It is switched off by default so that stopping a service is visible within seconds
+    # during demos. Set EUREKA_SELF_PRESERVATION=true in production-like environments.
+    enable-self-preservation: ${EUREKA_SELF_PRESERVATION:false}
+    # How often expired leases are removed.
+    eviction-interval-timer-in-ms: 5000
+    # Serve registry changes quickly instead of from a 30 second read-only cache.
+    use-read-only-response-cache: false
+    response-cache-update-interval-ms: 3000
+    wait-time-in-ms-when-sync-empty: 0
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-components: always
+      show-details: never
+
+logging:
+  level:
+    com.netflix.eureka: INFO
+    com.netflix.discovery: INFO

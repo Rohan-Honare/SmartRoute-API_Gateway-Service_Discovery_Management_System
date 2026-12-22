@@ -1,0 +1,36 @@
+# Secrets
+.env
+*.env.local
+
+# Maven
+target/
+*.class
+*.jar
+*.war
+dependency-reduced-pom.xml
+
+# Node / Vite
+node_modules/
+dist/
+.vite/
+npm-debug.log*
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+*.swp
+.project
+.classpath
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Spring tooling
+HELP.md
